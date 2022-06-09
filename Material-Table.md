@@ -100,29 +100,80 @@ Next, go to the component`s class, and create two following wariables inside it:
 
 ```typeScript
  dataSource: MatTableDataSource<Procedure> = new MatTableDataSource(DATA_SOURCE);               //Special data class to handle a table
- displayedColumns: string[] = ['name', 'cost', 'description', 'duration', 'botton'];    //List of column names to be displayed
+ displayedColumns: string[] = ['name', 'cost', 'description', 'duration', 'button'];    //List of column names to be displayed
 ```
 Than, go to the component`s html file and paste the following code:
 
-`mat-mable` inditates that table is a part of @angular/material so it can use all the features
-`[dataSource]` stands for data sourse of the table. In fact, you can pass here any array with corresponding set of properties 
-`` stands for data 
+* `mat-mable` inditates that table is a part of @angular/material so it can use all the features
+* `[dataSource]` stands for data sourse of the table. In fact, you can pass here any array with corresponding set of properties 
 
 ```html
 <table 
     mat-table 
     [width]="700" 
-    [dataSource]="dataSource" 
-    class="mat-elevation-z8">
+    [dataSource]="dataSource">
   
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 </table>  
 
 ``` 
 
-So, we created a basic structureof the component. Now you can`t see any table elements or colums, becouse they are not defined (in fact, you need to define all the columns from the displayedColumns list) 
+So, we created a basic structureof the component. Now you can`t see any table elements or colums, but a blank page, because they are not defined in html (in fact, you need to define all the columns from the displayedColumns list) 
 
-# Styling an html
+# Creating a table
+So, lets paste html code for the columns to the table:
 
+* `ng-container` stands for the definition of column`s container
+* `matColumnDef=""` stands for the element of the `displayedColumns` list whitc column will represent
+* `mat-header-cell` with `*matHeaderCellDef` stand for definition of column`s header
+* `mat-cell` stands for the definition of table cell
+* `*matCellDef="let element"` stands for the declaration of row`s wariable
+* `mat-header-row` and `mat-row` stand for definition of the row
+* `*matHeaderRowDef="displayedColumns"` stands for the declaration of header row columns 
+* `*matRowDef="let row; columns: displayedColumns;"` stands for the declaration of regular row, with `displayedColumns` for columns of the row
+
+```html
+    <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Name </th>
+        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="cost">
+        <th mat-header-cell *matHeaderCellDef> Cost(T) </th>
+        <td mat-cell *matCellDef="let element"> {{element.cost}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef> Description </th>
+        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="duration">
+        <th mat-header-cell *matHeaderCellDef> Duration </th>
+        <td mat-cell *matCellDef="let element"> {{element.duration}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="button">
+        <th mat-header-cell *matHeaderCellDef> Delete </th>
+        <td mat-cell *matCellDef="let element"> 
+            <button mat-raised-button (click)="onButtonclick(element)">B</button>
+        </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+```
+
+Now, lets declare a method inside component`s class, that button will fire on click:
+
+```typeScript
+  onButtonclick(element : Procedure){
+    console.log(element);
+  }
+```
+*Note thaе i can pass an object of cell`s type to the method, called from cell (click on the first row`s button):
+![image](https://user-images.githubusercontent.com/70850893/172923587-8fed639b-71f1-4a0c-a244-8c04133639e8.png)
+
+
+Here we are! Now we have a basic angular material table:
+![image](https://user-images.githubusercontent.com/70850893/172923357-db5502cc-170c-4140-ba1e-1bd93b4fa31b.png)
 
