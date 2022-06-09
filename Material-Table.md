@@ -228,7 +228,9 @@ Now, lets inplement a method that will get failter pattern from passed event and
 ```
 **NOTE**: this method searches every column of the table
 
-And, last but not least, we need to call the method from the html input when te key is pressed. So, lets add direcrive `(keyup)="applyFilter($event)"` to the input tag.
+And, last but not least, we need to call the method from the html input when te key is pressed. So, lets add direcrive `(keyup)="applyFilter($event)"` to the input tag like that:
+![image](https://user-images.githubusercontent.com/70850893/172936379-703bab1a-c7cf-48c4-b1a0-e5c66d90a64c.png)
+
 
 Here we are! Now we have fully implemented table with sorting and fitering!
 ![image](https://user-images.githubusercontent.com/70850893/172934763-7b548955-da30-4cfe-9761-270d8aabdbb1.png)
