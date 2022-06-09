@@ -177,3 +177,17 @@ Now, lets declare a method inside component`s class, that button will fire on cl
 Here we are! Now we have a basic angular material table:
 ![image](https://user-images.githubusercontent.com/70850893/172923357-db5502cc-170c-4140-ba1e-1bd93b4fa31b.png)
 
+#Sort
+Now, lets add sort to the table. At first, declare a new MatSort object with decorator inside of the component`s class, right under the displayedColumns:
+
+```typeScript
+  @ViewChild(MatSort) sort?: MatSort;
+```
+Than, we need to assign recently created sort to the dataSource`s sort property, but only anfter the view is initialized. Lets create a standart method `ngAfterViewInit()` to do it: 
+
+```typeScript
+  ngAfterViewInit(): void{
+    this.dataSource.sort = this.sort!;
+  }
+```
+
