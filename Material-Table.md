@@ -207,7 +207,7 @@ Here we are! We added sort to tables rows:
 # Filter
 Now, lets add filtering to the table. At first, we need to create an input field, to retrieve a pattern to filter. Lets do in using angular material predifined `mat-form-field` input^:
 
-```typeScript
+```html
   <mat-form-field style="width: 700px;" appearance="outline">
     <mat-label>Filter</mat-label>
     <input matInput placeholder="Placeholder" #input>
