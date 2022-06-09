@@ -14,7 +14,7 @@ export interface Procedure {
 ```
 
 # Getting started
-### Installing Angular Material
+## Installing Angular Material
 At first, you need to install and add amgular material to your project using these commands:
 
 `npm i -g @angular/material`
@@ -30,6 +30,7 @@ import { MatSortModule } from '@angular/material/sort';              //Specially
 import { MatButtonModule } from '@angular/material/button';          //Specially for buttons
 import { MatTableModule } from '@angular/material/table';
 ```
+***Dont forget to write all of them inside _imports_**
 
 Than, create new component and go to the component`s typescript file, and import the following items:
 
@@ -98,8 +99,8 @@ const DATA_SOURCE: Procedure[] = [
 Next, go to the component`s class, and create two following wariables inside it:
 
 ```typeScript
- dataSource: MatTableDataSource<Procedure> = new MatTableDataSource();                          //Special data class to handle a table
- displayedColumns: string[] = ['name', 'cost', 'description', 'duration', 'delete', 'edit'];    //List of column names to be displayed
+ dataSource: MatTableDataSource<Procedure> = new MatTableDataSource(DATA_SOURCE);               //Special data class to handle a table
+ displayedColumns: string[] = ['name', 'cost', 'description', 'duration', 'botton'];    //List of column names to be displayed
 ```
 Than, go to the component`s html file and paste the following code:
 
@@ -116,8 +117,8 @@ Than, go to the component`s html file and paste the following code:
   
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-  </table>  
-</div>
+</table>  
+
 ``` 
 
 So, we created a basic structureof the component. Now you can`t see any table elements or colums, becouse they are not defined (in fact, you need to define all the columns from the displayedColumns list) 
