@@ -1,8 +1,8 @@
 # Owerview
 So, here you can see a tutorial for the angular material prebuild table, including button columns, rows sorting and filtering:
-![image](https://user-images.githubusercontent.com/70850893/172890908-f4e2fffd-5012-4fd4-818a-ec0e1c43bb9d.png)
+![image](https://user-images.githubusercontent.com/70850893/172936147-e0d1a738-b4be-408c-88f7-a300e9505496.png)
 
-Sourse code: 
+Sourse code: https://github.com/sefirus/material-table-example
 
 * For the record, table is made to represent the folloving class:
 ```typeScript
