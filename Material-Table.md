@@ -2,6 +2,8 @@
 So, here you can see a tutorial for the angular material prebuild table, including button columns, rows sorting and filtering:
 ![image](https://user-images.githubusercontent.com/70850893/172890908-f4e2fffd-5012-4fd4-818a-ec0e1c43bb9d.png)
 
+Sourse code: 
+
 * For the record, table is made to represent the folloving class:
 ```typeScript
 export interface Procedure {
@@ -171,11 +173,12 @@ Now, lets declare a method inside component`s class, that button will fire on cl
   }
 ```
 *Note thaе i can pass an object of cell`s type to the method, called from cell (click on the first row`s button):
-![image](https://user-images.githubusercontent.com/70850893/172923587-8fed639b-71f1-4a0c-a244-8c04133639e8.png)
+
+![image](https://user-images.githubusercontent.com/70850893/172935025-4ba21001-60d4-4207-a592-b3bb443f27aa.png)
 
 
 Here we are! Now we have a basic angular material table:
-![image](https://user-images.githubusercontent.com/70850893/172923357-db5502cc-170c-4140-ba1e-1bd93b4fa31b.png)
+![image](https://user-images.githubusercontent.com/70850893/172934925-832fdb98-b962-4496-a5ac-8a5c2388ebcf.png)
 
 # Sort
 Now, lets add sort to the table. At first, declare a new MatSort object with decorator inside of the component's class, right under the displayedColumns:
@@ -190,4 +193,44 @@ Than, we need to assign recently created sort to the dataSource`s sort property,
     this.dataSource.sort = this.sort!;
   }
 ```
+Than, we need to add `matSort` directive to the table definition and `mat-sort-header` attribute to every column header of table. So, everything must look like this:
+
+![image](https://user-images.githubusercontent.com/70850893/172930295-39b42d33-6e42-4c1d-a759-18a310125ff7.png)
+
+Here we are! We added sort to tables rows:
+
+![image](https://user-images.githubusercontent.com/70850893/172933512-3fb721d3-2c3c-46c8-8db3-80692639b373.png)
+
+
+**NOTE**: You can play with different styles of sort direction arrow by using `matSortXXX` directives on the table definition
+
+# Filter
+Now, lets add filtering to the table. At first, we need to create an input field, to retrieve a pattern to filter. Lets do in using angular material predifined `mat-form-field` input^:
+
+```typeScript
+  <mat-form-field style="width: 700px;" appearance="outline">
+    <mat-label>Filter</mat-label>
+    <input matInput placeholder="Placeholder" #input>
+  </mat-form-field>
+```
+So, here we created such an inpur field:
+
+![image](https://user-images.githubusercontent.com/70850893/172933759-0e995acd-1ec2-4cd5-943b-1c377718aab0.png)
+**NOTE**: You can choose any different input field
+
+Now, lets inplement a method that will get failter pattern from passed event and perform angular built-in filtering:
+
+```typeScript
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+```
+**NOTE**: this method searches every column of the table
+
+And, last but not least, we need to call the method from the html input when te key is pressed. So, lets add direcrive `(keyup)="applyFilter($event)"` to the input tag.
+
+Here we are! Now we have fully implemented table with sorting and fitering!
+![image](https://user-images.githubusercontent.com/70850893/172934763-7b548955-da30-4cfe-9761-270d8aabdbb1.png)
+
 
