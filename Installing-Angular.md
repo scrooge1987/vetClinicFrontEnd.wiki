@@ -121,6 +121,6 @@ The Angular command-line interface (CLI) tool allows you to initialize, develop,
 
 `npm run start`
 
-![image](https://user-images.githubusercontent.com/25723573/173245951-2c625832-808c-4c56-aab9-2cc603f7bff5.png)
+![Screenshot_9](https://user-images.githubusercontent.com/25723573/173252413-e909c19e-0008-4eb5-af11-92129e8d8978.png)
 
 ![photo_2022-06-08_14-48-18](https://user-images.githubusercontent.com/25723573/173246077-6e31a90d-196e-495a-9260-deb9ad331e45.jpg)
