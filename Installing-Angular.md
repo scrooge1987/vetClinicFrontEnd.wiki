@@ -100,12 +100,11 @@ Follow the installation wizard to complete the installation of Node on Windows.
 
 `nvm -v`
 
-The output shows you have installed NVM version **1.1.9.**
+![Screenshot_5](https://user-images.githubusercontent.com/25723573/173245421-c9acc66f-5d8b-43e2-b7c5-b5ac2cd024e1.png)
 
-![Screenshot_5](https://user-images.githubusercontent.com/25723573/173239327-a7980e35-c137-45dd-ae16-4e83d50ffba8.png)
+`nvm install 16`
 
-// дописати
-
+![Screenshot_6](https://user-images.githubusercontent.com/25723573/173245454-143dbe19-f911-4e30-a8fd-63ab8b19a9ff.png)
 
 # Install Angular CLI
 
@@ -114,10 +113,14 @@ The Angular command-line interface (CLI) tool allows you to initialize, develop,
 1. Access the Windows Command Prompt and enter the following command:
 
 `npm install -g @angular/cli`
+`ng version`
 
+![Screenshot_8](https://user-images.githubusercontent.com/25723573/173245689-d521de64-4b07-49db-93fd-77c38fb213ac.png)
 
+2. Access your project’s root folder from the Windows Command Prompt and enter the following command:
 
+`npm run start`
 
+![image](https://user-images.githubusercontent.com/25723573/173245951-2c625832-808c-4c56-aab9-2cc603f7bff5.png)
 
-
-
+![photo_2022-06-08_14-48-18](https://user-images.githubusercontent.com/25723573/173246077-6e31a90d-196e-495a-9260-deb9ad331e45.jpg)
