@@ -4,4 +4,4 @@ It is a frontend part of our studying project, so here you can find a list of al
 
 # Content
 * [Material Table](https://github.com/YuraRov/vetClinicFrontEnd/wiki/Material-Table)
-* [Lazy-loading feature modules](https://github.com/YuraRov/vetClinicFrontEnd/wiki/Home)
+* [Lazy-loading feature modules](https://github.com/YuraRov/vetClinicFrontEnd/wiki/Lazy-loading-feature-modules.-For-what%3F)
